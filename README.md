@@ -71,6 +71,61 @@ A self-balancing robot built using Arduino Uno, MPU6050 gyroscope/accelerometer,
 
 ## Circuit Connections
 
+### Overall System Diagram
+
+```
+                             POWER SUPPLY
+                           ┌──────────────┐
+                           │   Battery    │
+                           │  (7-12V DC)  │
+                           └───┬──────┬───┘
+                               │      │
+                              (+)    GND
+                               │      │
+                     ┌─────────┴──────┴─────────┐
+                     │                           │
+                ┌────▼──────────────────────┐    │
+                │      L298N Motor Driver   │    │
+                │                           │    │
+                │  +12V   GND   5V(out)     │    │
+                │    │     │      └──────────┼────┼──── Arduino 5V
+                │    │     └───────────────── Arduino GND
+                │                           │
+                │  ENA ←── Arduino Pin 5    │
+                │  IN1 ←── Arduino Pin 6    │
+                │  IN2 ←── Arduino Pin 7    │
+                │  IN3 ←── Arduino Pin 8    │
+                │  IN4 ←── Arduino Pin 9    │
+                │  ENB ←── Arduino Pin 10   │
+                │                           │
+                │  OUT1 ──┐  OUT3 ──┐       │
+                │  OUT2 ──┤  OUT4 ──┤       │
+                └─────────┼─────────┼───────┘
+                          │         │
+                    ┌─────▼──┐ ┌────▼───┐
+                    │ Motor  │ │ Motor  │
+                    │  Left  │ │ Right  │
+                    └────────┘ └────────┘
+
+                                      ┌────────────┐
+                                      │  MPU6050   │
+                                      │            │
+                Arduino A4 (SDA) ────►│ SDA        │
+                Arduino A5 (SCL) ────►│ SCL        │
+                Arduino 5V       ────►│ VCC        │
+                Arduino GND      ────►│ GND        │
+                                      └────────────┘
+
+                                      ┌────────────┐
+                                      │  HM-10 BLE │
+                                      │ (optional) │
+                Arduino Pin 12   ────►│ TX         │
+                Arduino Pin 13   ────►│ RX (÷ 3.3V)│
+                Arduino 3.3V/5V  ────►│ VCC        │
+                Arduino GND      ────►│ GND        │
+                                      └────────────┘
+```
+
 ### Power Wiring
 
 ```
